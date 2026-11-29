@@ -25,7 +25,7 @@ export function OrnamentHeader({ className = "" }: OrnamentProps) {
   return (
     <div className={`flex items-center gap-4 px-4 sm:gap-6 ${className}`} aria-hidden="true">
       <span className="h-px flex-1 bg-gradient-to-r from-transparent to-burgundy-200" />
-      <OrnamentImage src={horizontalOrnament} className="h-10 w-[150px] sm:h-12 sm:w-[170px]" />
+      <OrnamentImage src={horizontalOrnament} className="h-14 w-[190px] sm:h-16 sm:w-[220px]" />
       <span className="h-px flex-1 bg-gradient-to-l from-transparent to-burgundy-200" />
     </div>
   );
@@ -43,7 +43,7 @@ export function OrnamentDivider({ className = "" }: OrnamentProps) {
   return (
     <div className={`flex items-center justify-center gap-3 ${className}`} aria-hidden="true">
       <span className="h-px flex-1 bg-gradient-to-r from-transparent to-burgundy-200" />
-      <OrnamentImage src={horizontalOrnament} className="h-9 w-28" />
+      <OrnamentImage src={horizontalOrnament} className="h-12 w-36" />
       <span className="h-px flex-1 bg-gradient-to-l from-transparent to-burgundy-200" />
     </div>
   );

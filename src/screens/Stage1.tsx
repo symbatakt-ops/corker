@@ -1,4 +1,5 @@
-import { ArrowRight, BookOpen, Hand, HeartPulse, Pause, Play, ShieldCheck, Sparkles, Target } from "lucide-react";
+import { Activity, ArrowRight, BookOpen, Camera, Hand, HeartPulse, MessageCircle, Pause, PhoneCall, Play, ShieldCheck, Sparkles, Target } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useRef, useState } from "react";
 import { useI18n } from "../i18n";
 import { StageShell } from "../components/layout/StageShell";
@@ -12,9 +13,50 @@ type Stage1Props = {
   onNavigateToHandPlacement: () => void;
 };
 
+const practiceCopy = {
+  en: {
+    title: "Practice simulations",
+    intro: "Choose one skill to practise. Each activity opens on its own page.",
+    items: [
+      ["Call for help", "Practise the information to share with emergency services.", "emergency-call"],
+      ["Dispatcher dialogue", "Choose clear responses in a guided practice call.", "dispatcher-dialogue"],
+      ["Hand placement", "Find the right position on the lower half of the breastbone.", "hand-placement"],
+      ["Compression rhythm", "Practise keeping a steady adult CPR pace.", "compression-rhythm"],
+      ["Camera practice", "Get visual estimates of posture and movement cadence.", "camera-practice"],
+    ],
+    open: "Open simulation",
+  },
+  ru: {
+    title: "Практические симуляции",
+    intro: "Выберите навык для тренировки. Каждое упражнение откроется на отдельной странице.",
+    items: [
+      ["Вызов помощи", "Отработайте, что сообщить экстренной службе.", "emergency-call"],
+      ["Разговор с диспетчером", "Выбирайте ответы в учебном звонке.", "dispatcher-dialogue"],
+      ["Положение рук", "Найдите нижнюю центральную часть грудины.", "hand-placement"],
+      ["Ритм компрессий", "Потренируйте ровный темп СЛР для взрослых.", "compression-rhythm"],
+      ["Практика с камерой", "Оцените положение тела и ритм движений.", "camera-practice"],
+    ],
+    open: "Открыть упражнение",
+  },
+  kk: {
+    title: "Жаттығу симуляциялары",
+    intro: "Жаттығатын дағдыны таңдаңыз. Әр жаттығу жеке бетте ашылады.",
+    items: [
+      ["Көмек шақыру", "Шұғыл қызметке не айту керегін қайталаңыз.", "emergency-call"],
+      ["Диспетчермен сөйлесу", "Оқу қоңырауында нақты жауаптарды таңдаңыз.", "dispatcher-dialogue"],
+      ["Қолды орналастыру", "Төс сүйегінің төменгі ортасын табыңыз.", "hand-placement"],
+      ["Компрессия ырғағы", "Ересектерге арналған тұрақты СЛР ырғағын жаттықтырыңыз.", "compression-rhythm"],
+      ["Камерамен жаттығу", "Дене қалпы мен қозғалыс ырғағын бағалаңыз.", "camera-practice"],
+    ],
+    open: "Жаттығуды ашу",
+  },
+} as const;
+
 export function Stage1({ progress, onNavigate, onNavigateToHandPlacement }: Stage1Props) {
   const { t, lang } = useI18n();
   const s = t.stage1;
+  const practice = practiceCopy[lang];
+  const practiceIcons = [PhoneCall, MessageCircle, Hand, Activity, Camera];
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoPlaying, setVideoPlaying] = useState(
     () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches !== true,
@@ -153,6 +195,33 @@ export function Stage1({ progress, onNavigate, onNavigateToHandPlacement }: Stag
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </span>
               </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="mt-10 rounded-3xl border border-rose-100 bg-rose-50/60 p-5 sm:p-7" aria-labelledby="practice-simulations-title">
+        <div className="max-w-2xl">
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-burgundy-700">{practice.title}</span>
+          <h2 id="practice-simulations-title" className="mt-2 font-display text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">{practice.title}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-charcoal/70 sm:text-base">{practice.intro}</p>
+        </div>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {practice.items.map(([title, description, id], index) => {
+            const Icon = practiceIcons[index] ?? PhoneCall;
+            return (
+              <Link
+                key={id}
+                to={`/simulations/${id}`}
+                className="group flex min-h-48 flex-col rounded-2xl border border-rose-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-red-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200"
+              >
+                <span className="flex size-12 items-center justify-center rounded-xl bg-red-700 text-white shadow-sm transition group-hover:bg-red-800"><Icon className="h-5 w-5" /></span>
+                <h3 className="mt-4 text-base font-bold text-charcoal">{title}</h3>
+                <p className="mt-1 flex-1 text-sm leading-relaxed text-charcoal/65">{description}</p>
+                <span className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-red-700 px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-red-800">
+                  {practice.open}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
             );
           })}
         </div>

@@ -131,6 +131,7 @@
 
   .cc-ornament-image {
     display: block;
+    filter: brightness(0) saturate(100%) invert(16%) sepia(66%) saturate(3334%) hue-rotate(336deg) brightness(91%) contrast(92%);
   }
 
 /* Scrollbar refinement */

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { BrowserRouter, useLocation, useNavigate } from "react-router-dom";
 import { I18nProvider } from "./i18n";
 import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
@@ -8,7 +9,8 @@ import { Stage3 } from "./screens/Stage3";
 import { Stage4 } from "./screens/Stage4";
 import { Stage5 } from "./screens/Stage5";
 import { Stage6 } from "./screens/Stage6";
-import { STAGE_IDS, type Progress, type StageId, type StageStatus } from "./types";
+import { SimulationPage } from "./components/SimulationPages";
+import { STAGE_IDS, type Progress, type SimulationId, type StageId, type StageStatus } from "./types";
 
 type PracticeResults = {
   dispatcher: { score: number; total: number } | null;
@@ -25,6 +27,8 @@ const initialStatuses: Record<StageId, StageStatus> = {
 };
 
 function AppContent() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [progress, setProgress] = useState<Progress>({
     currentStage: 1,
     statuses: { ...initialStatuses },
@@ -36,6 +40,7 @@ function AppContent() {
   const [focusHandPlacement, setFocusHandPlacement] = useState(false);
 
   const handleNavigate = useCallback((stage: StageId, focusHand = false) => {
+    if (pathname !== "/") navigate("/");
     setFocusHandPlacement(stage === 3 && focusHand);
     setProgress((prev) => {
       const statuses = { ...prev.statuses };
@@ -47,13 +52,17 @@ function AppContent() {
       return { currentStage: stage, statuses };
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
+  }, [navigate, pathname]);
 
   const handleStart = useCallback(() => handleNavigate(2), [handleNavigate]);
+  const simulationId = pathname.match(/^\/simulations\/(emergency-call|dispatcher-dialogue|hand-placement|compression-rhythm|camera-practice)$/)?.[1] as SimulationId | undefined;
+  const simulationProgress: Progress = simulationId === "camera-practice"
+    ? { ...progress, currentStage: 5, statuses: { ...progress.statuses, 5: "inProgress" } }
+    : progress;
 
   useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [progress.currentStage]);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [progress.currentStage, pathname]);
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -78,13 +87,27 @@ function AppContent() {
   }, []);
 
   const renderStage = () => {
+    if (simulationId) {
+      return (
+        <SimulationPage
+          id={simulationId}
+          progress={simulationProgress}
+          practiceResults={practiceResults}
+          onBack={() => navigate("/")}
+          onNavigate={handleNavigate}
+          onDialogueComplete={(score, total) => setPracticeResults((result) => ({ ...result, dispatcher: total === 0 ? null : { score, total } }))}
+          onHandPlacementComplete={(score, attempts) => setPracticeResults((result) => ({ ...result, placementScore: attempts === 0 ? null : score }))}
+        />
+      );
+    }
+
     switch (progress.currentStage) {
       case 1:
         return (
           <Stage1
             progress={progress}
             onNavigate={handleNavigate}
-            onNavigateToHandPlacement={() => handleNavigate(3, true)}
+            onNavigateToHandPlacement={() => navigate("/simulations/hand-placement")}
           />
         );
       case 2:
@@ -110,7 +133,7 @@ function AppContent() {
           <Stage1
             progress={progress}
             onNavigate={handleNavigate}
-            onNavigateToHandPlacement={() => handleNavigate(3, true)}
+            onNavigateToHandPlacement={() => navigate("/simulations/hand-placement")}
           />
         );
     }
@@ -121,7 +144,7 @@ function AppContent() {
       <Header
         onNavigate={handleNavigate}
         onStart={handleStart}
-        activeStage={progress.currentStage}
+        activeStage={simulationId ? (simulationId === "camera-practice" ? 5 : 3) : progress.currentStage}
       />
       <main className="flex-1">{renderStage()}</main>
       <Footer onNavigate={handleNavigate} />
@@ -131,9 +154,11 @@ function AppContent() {
 
 export function App() {
   return (
-    <I18nProvider>
-      <AppContent />
-    </I18nProvider>
+    <BrowserRouter>
+      <I18nProvider>
+        <AppContent />
+      </I18nProvider>
+    </BrowserRouter>
   );
 }
 
