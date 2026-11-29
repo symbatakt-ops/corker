@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 36% 98%;
+    --foreground: 333 10% 15%;
+
+    --muted: 340 50% 96%;
+    --muted-foreground: 333 6% 41%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 333 10% 15%;
+
+    --border: 340 40% 90%;
+    --input: 340 40% 90%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 333 10% 15%;
+
+    --primary: 349 64% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 340 60% 96%;
+    --secondary-foreground: 349 64% 42%;
+
+    --accent: 11 81% 67%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --ring: 349 64% 42%;
+
+    --radius: 0.625rem;
+
+    /* CorCpr palette */
+    --cc-burgundy: #991B2B;
+    --cc-red: #D92332;
+    --cc-coral: #F16B64;
+    --cc-pale-pink: #FFF0EF;
+    --cc-cream: #FFF9F5;
+    --cc-white: #FFFFFF;
+    --cc-charcoal: #262326;
+  }
+
+  .dark {
+    --background: 333 30% 8%;
+    --foreground: 340 20% 92%;
+    --muted: 333 20% 16%;
+    --muted-foreground: 340 10% 65%;
+    --accent: 11 60% 55%;
+    --accent-foreground: 0 0% 100%;
+    --popover: 333 30% 10%;
+    --popover-foreground: 340 20% 92%;
+    --border: 333 20% 20%;
+    --input: 333 20% 20%;
+    --card: 333 25% 12%;
+    --card-foreground: 340 20% 92%;
+    --primary: 349 64% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 333 25% 16%;
+    --secondary-foreground: 340 20% 92%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 349 64% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* ===== CorCpr animations ===== */
+@keyframes cc-fade-in {
+  0% { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cc-fade-up {
+  0% { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cc-fade-scale {
+  0% { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes cc-pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70% { transform: scale(1.3); opacity: 0; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+
+@keyframes cc-compress {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.7); }
+}
+
+@keyframes cc-slide-in {
+  0% { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cc-bar-fill {
+  0% { width: 0%; }
+}
+
+.cc-animate-fade-in { animation: cc-fade-in 0.5s var(--cc-delay, 0s) ease forwards; }
+.cc-animate-fade-up { animation: cc-fade-up 0.6s var(--cc-delay, 0s) ease forwards; }
+.cc-animate-fade-scale { animation: cc-fade-scale 0.5s var(--cc-delay, 0s) ease forwards; }
+.cc-animate-slide-in { animation: cc-slide-in 0.4s var(--cc-delay, 0s) ease forwards; }
+
+.cc-pulse-ring {
+  animation: cc-pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.cc-compress-demo {
+  animation: cc-compress 1s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.cc-ornament-image {
+  display: block;
+  filter: brightness(0) saturate(100%) invert(17%) sepia(38%) saturate(2670%) hue-rotate(333deg) brightness(82%) contrast(98%);
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--cc-pale-pink); }
+::-webkit-scrollbar-thumb { background: var(--cc-coral); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cc-red); }
