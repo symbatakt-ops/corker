@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { ChevronDown, Hand, Heart, Phone, ShieldCheck, Activity, UserCheck, Play, Square } from "lucide-react";
 import { useI18n } from "../i18n";
+import { EmergencyCallPractice, HandPlacementPractice } from "../components/PracticeSimulations";
 import { StageShell } from "../components/layout/StageShell";
 import { OrnamentDivider } from "../components/Ornaments";
 import { CompressionCircle } from "../components/Illustrations";
@@ -10,12 +11,14 @@ import type { Progress, StageId } from "../types";
 type Stage3Props = {
   progress: Progress;
   onNavigate: (stage: StageId) => void;
+  onDialogueComplete: (score: number, total: number) => void;
+  onHandPlacementComplete: (score: number, attempts: number) => void;
 };
 
 const stepIcons = [ShieldCheck, UserCheck, Activity, Phone, Hand, Heart];
 
-export function Stage3({ progress, onNavigate }: Stage3Props) {
-  const { t } = useI18n();
+export function Stage3({ progress, onNavigate, onDialogueComplete, onHandPlacementComplete }: Stage3Props) {
+  const { t, lang } = useI18n();
   const s = t.stage3;
   const [openStep, setOpenStep] = useState<number>(0);
   const [metronomeOn, setMetronomeOn] = useState(false);
@@ -100,6 +103,8 @@ export function Stage3({ progress, onNavigate }: Stage3Props) {
                       </li>
                     ))}
                   </ul>
+                  {step.id === "call" && <EmergencyCallPractice lang={lang} onComplete={onDialogueComplete} />}
+                  {step.id === "position" && <HandPlacementPractice lang={lang} onComplete={onHandPlacementComplete} />}
                 </div>
               )}
             </div>

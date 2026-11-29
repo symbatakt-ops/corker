@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { Menu, X, Globe, ChevronDown } from "lucide-react";
+import { lazy, Suspense, useState } from "react";
+import { Menu, X, Globe, ChevronDown, UserRound } from "lucide-react";
 import { useI18n, languageLabels, type Language } from "../../i18n";
-import { HeartPulse, OrnamentHeader } from "../Ornaments";
+import { HeartPulse } from "../Ornaments";
+const AuthDialog = lazy(() => import("../AuthDialog").then((module) => ({ default: module.AuthDialog })));
 import { Button } from "../ui/button";
 import { cn } from "../../lib/utils";
 import type { StageId } from "../../types";
@@ -16,6 +17,8 @@ export function Header({ onNavigate, onStart, activeStage }: HeaderProps) {
   const { t, lang, setLang } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const authLabel = lang === "kk" ? "Кіру / тіркелу" : lang === "ru" ? "Войти / регистрация" : "Sign in / register";
 
   const navItems: { label: string; stage: StageId }[] = [
     { label: t.stages[1].name, stage: 1 },
@@ -43,13 +46,13 @@ export function Header({ onNavigate, onStart, activeStage }: HeaderProps) {
         </button>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <nav className="hidden shrink-0 items-center gap-1 whitespace-nowrap lg:flex" aria-label="Primary">
           {navItems.map((item) => (
             <button
               key={item.stage}
               onClick={() => onNavigate(item.stage)}
               className={cn(
-                "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                "whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium transition-colors",
                 activeStage === item.stage
                   ? "bg-burgundy-50 text-burgundy-500"
                   : "text-charcoal/70 hover:bg-burgundy-50/60 hover:text-burgundy-500",
@@ -100,9 +103,19 @@ export function Header({ onNavigate, onStart, activeStage }: HeaderProps) {
             )}
           </div>
 
+          <button
+            type="button"
+            onClick={() => setAuthOpen(true)}
+            aria-label={authLabel}
+            title={authLabel}
+            className="inline-flex size-10 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-burgundy-200 text-burgundy-500 transition hover:bg-burgundy-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-400 xl:h-10 xl:w-auto xl:gap-2 xl:px-3"
+          >
+            <UserRound className="h-5 w-5" />
+            <span className="hidden text-sm font-semibold xl:inline">{authLabel}</span>
+          </button>
           <Button
             onClick={onStart}
-            className="hidden h-10 rounded-lg bg-burgundy-500 px-4 text-sm font-semibold text-white hover:bg-burgundy-600 sm:inline-flex"
+            className="hidden h-10 shrink-0 whitespace-nowrap rounded-lg bg-burgundy-500 px-4 text-sm font-semibold text-white hover:bg-burgundy-600 sm:inline-flex"
           >
             {t.nav.startLearning}
           </Button>
@@ -118,8 +131,6 @@ export function Header({ onNavigate, onStart, activeStage }: HeaderProps) {
           </button>
         </div>
       </div>
-
-      <OrnamentHeader className="border-t border-burgundy-50/80 py-2.5 sm:py-3" />
 
       {/* Mobile nav */}
       {menuOpen && (
@@ -142,6 +153,16 @@ export function Header({ onNavigate, onStart, activeStage }: HeaderProps) {
                 {item.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setAuthOpen(true);
+                setMenuOpen(false);
+              }}
+              className="mt-2 inline-flex h-11 items-center justify-center rounded-lg border border-burgundy-200 text-sm font-semibold text-burgundy-500 hover:bg-burgundy-50"
+            >
+              {authLabel}
+            </button>
             <Button
               onClick={() => {
                 onStart();
@@ -155,6 +176,11 @@ export function Header({ onNavigate, onStart, activeStage }: HeaderProps) {
         </div>
       )}
 
+      {authOpen && (
+        <Suspense fallback={null}>
+          <AuthDialog lang={lang} onClose={() => setAuthOpen(false)} />
+        </Suspense>
+      )}
     </header>
   );
 }

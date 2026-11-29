@@ -10,6 +10,11 @@ import { Stage5 } from "./screens/Stage5";
 import { Stage6 } from "./screens/Stage6";
 import { STAGE_IDS, type Progress, type StageId, type StageStatus } from "./types";
 
+type PracticeResults = {
+  dispatcher: { score: number; total: number } | null;
+  placementScore: number | null;
+};
+
 const initialStatuses: Record<StageId, StageStatus> = {
   1: "inProgress",
   2: "notStarted",
@@ -23,6 +28,10 @@ function AppContent() {
   const [progress, setProgress] = useState<Progress>({
     currentStage: 1,
     statuses: { ...initialStatuses },
+  });
+  const [practiceResults, setPracticeResults] = useState<PracticeResults>({
+    dispatcher: null,
+    placementScore: null,
   });
 
   const handleNavigate = useCallback((stage: StageId) => {
@@ -44,6 +53,28 @@ function AppContent() {
     window.scrollTo({ top: 0 });
   }, [progress.currentStage]);
 
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const code = url.searchParams.get("code");
+    if (!code) return;
+
+    let active = true;
+    void (async () => {
+      try {
+        const { supabaseClient } = await import("./lib/supabase");
+        if (supabaseClient) await supabaseClient.auth.exchangeCodeForSession(code);
+      } catch {
+        return;
+      } finally {
+        if (active) {
+          url.searchParams.delete("code");
+          window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
+        }
+      }
+    })();
+    return () => { active = false; };
+  }, []);
+
   const renderStage = () => {
     switch (progress.currentStage) {
       case 1:
@@ -51,11 +82,18 @@ function AppContent() {
       case 2:
         return <Stage2 progress={progress} onNavigate={handleNavigate} />;
       case 3:
-        return <Stage3 progress={progress} onNavigate={handleNavigate} />;
+        return (
+          <Stage3
+            progress={progress}
+            onNavigate={handleNavigate}
+            onDialogueComplete={(score, total) => setPracticeResults((result) => ({ ...result, dispatcher: total === 0 ? null : { score, total } }))}
+            onHandPlacementComplete={(score, attempts) => setPracticeResults((result) => ({ ...result, placementScore: attempts === 0 ? null : score }))}
+          />
+        );
       case 4:
         return <Stage4 progress={progress} onNavigate={handleNavigate} />;
       case 5:
-        return <Stage5 progress={progress} onNavigate={handleNavigate} />;
+        return <Stage5 progress={progress} onNavigate={handleNavigate} practiceResults={practiceResults} />;
       case 6:
         return <Stage6 progress={progress} onNavigate={handleNavigate} />;
       default:

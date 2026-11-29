@@ -1,8 +1,9 @@
-import { ArrowRight, BookOpen, HeartPulse, ShieldCheck, Sparkles, Target } from "lucide-react";
+import { ArrowRight, BookOpen, HeartPulse, Pause, Play, ShieldCheck, Sparkles, Target } from "lucide-react";
+import { useRef, useState } from "react";
 import { useI18n } from "../i18n";
 import { StageShell } from "../components/layout/StageShell";
-import { CprHeroIllustration } from "../components/Illustrations";
-import { OrnamentCorner, OrnamentRightCorner, OrnamentDivider } from "../components/Ornaments";
+import heroVideo from "../assets/hero-cpr.mp4";
+import { OrnamentDivider } from "../components/Ornaments";
 import type { Progress, StageId } from "../types";
 
 type Stage1Props = {
@@ -11,8 +12,23 @@ type Stage1Props = {
 };
 
 export function Stage1({ progress, onNavigate }: Stage1Props) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const s = t.stage1;
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoPlaying, setVideoPlaying] = useState(
+    () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches !== true,
+  );
+  const mediaLabel = lang === "kk"
+    ? { pause: "Бейнені кідірту", play: "Бейнені ойнату" }
+    : lang === "ru"
+      ? { pause: "Приостановить видео", play: "Воспроизвести видео" }
+      : { pause: "Pause background video", play: "Play background video" };
+
+  const toggleHeroVideo = () => {
+    if (videoPlaying) videoRef.current?.pause();
+    else void videoRef.current?.play();
+    setVideoPlaying((playing) => !playing);
+  };
 
   const cards = [
     { title: s.cardA_title, desc: s.cardA_desc, icon: ShieldCheck },
@@ -23,45 +39,53 @@ export function Stage1({ progress, onNavigate }: Stage1Props) {
   return (
     <StageShell stageId={1} progress={progress} onNavigate={onNavigate} showNav={false} hideBack>
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-palepink via-cream to-palepink px-6 py-12 sm:px-12 sm:py-16">
-        <OrnamentCorner className="pointer-events-none absolute bottom-5 left-4 z-10 h-20 w-24 opacity-30 sm:bottom-8 sm:left-8 sm:h-24 sm:w-28" />
-        <OrnamentRightCorner className="pointer-events-none absolute bottom-5 right-4 z-10 h-20 w-24 opacity-30 sm:bottom-8 sm:right-8 sm:h-24 sm:w-28" />
-
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-          <div className="cc-animate-fade-up">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-burgundy-500">
-              {s.eyebrow}
-            </span>
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-charcoal sm:text-5xl lg:text-6xl">
-              <span className="block">{s.titleA}</span>
-              <span className="block text-burgundy-500">{s.titleB}</span>
-            </h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-charcoal/70 sm:text-lg">
-              {s.lead}
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <button
-                onClick={() => onNavigate(2)}
-                className="inline-flex items-center gap-2 rounded-xl bg-burgundy-500 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-burgundy-600 hover:shadow-md"
-              >
-                {s.startCta}
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => onNavigate(2)}
-                className="inline-flex items-center gap-2 rounded-xl border border-burgundy-200 bg-white px-6 py-3.5 text-sm font-semibold text-burgundy-500 transition-all hover:bg-burgundy-50"
-              >
-                <BookOpen className="h-4 w-4" />
-                {s.whatIsCprCta}
-              </button>
-            </div>
-            <p className="mt-4 text-xs font-medium text-charcoal/50">{s.pace}</p>
+      <section className="relative isolate overflow-hidden rounded-3xl bg-charcoal px-6 py-12 text-white sm:px-12 sm:py-16">
+        <video
+          ref={videoRef}
+          className="absolute inset-0 z-0 h-full w-full object-cover"
+          autoPlay={videoPlaying}
+          loop
+          muted
+          playsInline
+          aria-hidden="true"
+        >
+          <source src={heroVideo} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-charcoal/95 via-charcoal/75 to-charcoal/45" />
+        <div className="relative z-10 max-w-3xl cc-animate-fade-up">
+          <span className="text-xs font-bold uppercase tracking-[0.18em] text-coral-light">{s.eyebrow}</span>
+          <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <span className="block">{s.titleA}</span>
+            <span className="block text-coral-light">{s.titleB}</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">{s.lead}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <button
+              onClick={() => onNavigate(2)}
+              className="inline-flex items-center gap-2 rounded-xl bg-burgundy-500 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-burgundy-600 hover:shadow-md"
+            >
+              {s.startCta}
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => onNavigate(2)}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/45 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-white/20"
+            >
+              <BookOpen className="h-4 w-4" />
+              {s.whatIsCprCta}
+            </button>
           </div>
-
-          <div className="cc-animate-fade-scale" style={{ ["--cc-delay" as string]: "0.15s" }}>
-            <CprHeroIllustration className="w-full rounded-2xl shadow-lg" />
-          </div>
+          <p className="mt-4 text-xs font-medium text-white/65">{s.pace}</p>
         </div>
+        <button
+          type="button"
+          onClick={toggleHeroVideo}
+          aria-label={videoPlaying ? mediaLabel.pause : mediaLabel.play}
+          title={videoPlaying ? mediaLabel.pause : mediaLabel.play}
+          className="absolute bottom-4 right-4 z-20 flex size-10 items-center justify-center rounded-full border border-white/40 bg-charcoal/65 text-white backdrop-blur-sm transition hover:bg-charcoal sm:bottom-6 sm:right-6"
+        >
+          {videoPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+        </button>
       </section>
 
       {/* Objective band */}

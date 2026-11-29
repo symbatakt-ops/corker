@@ -16,7 +16,7 @@ function OrnamentImage({ src, className = "", alt = "" }: OrnamentImageProps) {
       src={src}
       alt={alt}
       aria-hidden={alt ? undefined : true}
-      className={`cc-ornament-image object-contain ${className}`}
+      className={`cc-ornament-image object-contain mix-blend-multiply ${className}`}
     />
   );
 }

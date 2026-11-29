@@ -10,13 +10,24 @@ import type { Progress, StageId } from "../types";
 type Stage5Props = {
   progress: Progress;
   onNavigate: (stage: StageId) => void;
+  practiceResults: {
+    dispatcher: { score: number; total: number } | null;
+    placementScore: number | null;
+  };
 };
 
 type CamState = "idle" | "loading" | "active" | "denied" | "error";
 
-export function Stage5({ progress, onNavigate }: Stage5Props) {
-  const { t } = useI18n();
+const reviewCopy = {
+  en: { title: "Your practice review", intro: "A quick reflection before the knowledge check.", dispatcher: "Dispatcher conversation", placement: "Hand placement", notDone: "Not completed yet", correct: "Correct position found", improve: "Choose the lower centre of the breastbone.", reviewCall: "Review: give your exact location, describe responsiveness and breathing, then stay on the line and follow guidance.", improveTitle: "Focus for next time", ready: "You completed both practice activities. Keep the sequence calm and follow local emergency-dispatch instructions." },
+  ru: { title: "Итоги практики", intro: "Короткая проверка перед тестом знаний.", dispatcher: "Разговор с диспетчером", placement: "Положение рук", notDone: "Пока не завершено", correct: "Верное положение найдено", improve: "Выберите нижнюю центральную часть грудины.", reviewCall: "Повторите: назовите точный адрес, опишите реакцию и дыхание, оставайтесь на линии и следуйте инструкциям.", improveTitle: "На чём сосредоточиться", ready: "Вы завершили обе практики. Сохраняйте спокойный порядок действий и следуйте указаниям местной службы спасения." },
+  kk: { title: "Тәжірибе қорытындысы", intro: "Білім тесті алдындағы қысқа қорытынды.", dispatcher: "Диспетчермен әңгіме", placement: "Қолдың орналасуы", notDone: "Әзірше аяқталмаған", correct: "Дұрыс орны табылды", improve: "Төс сүйегінің төменгі ортасын таңдаңыз.", reviewCall: "Қайталаңыз: нақты мекенжайды айтып, жауап пен тынысты сипаттаңыз, желіде қалып, нұсқауларды орындаңыз.", improveTitle: "Келесіде назар аударыңыз", ready: "Екі жаттығуды да аяқтадыңыз. Сабыр сақтап, жергілікті шұғыл қызметтің нұсқауын орындаңыз." },
+} as const;
+
+export function Stage5({ progress, onNavigate, practiceResults }: Stage5Props) {
+  const { t, lang } = useI18n();
   const s = t.stage5;
+  const review = reviewCopy[lang];
   const [camState, setCamState] = useState<CamState>("idle");
   const [beat, setBeat] = useState(false);
   const [motion, setMotion] = useState(0);
@@ -288,6 +299,45 @@ export function Stage5({ progress, onNavigate }: Stage5Props) {
         <p className="text-sm text-charcoal/80">{s.note}</p>
         <p className="mt-1 text-sm font-semibold text-burgundy-500">{s.noteStrong}</p>
       </div>
+
+      <section aria-labelledby="practice-review-title" className="mt-8 rounded-2xl border border-burgundy-100 bg-white p-5 sm:p-7">
+        <div className="flex items-start gap-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-burgundy-50 text-burgundy-500"><Check className="h-5 w-5" /></span>
+          <div>
+            <h2 id="practice-review-title" className="font-display text-xl font-bold text-charcoal">{review.title}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-charcoal/65">{review.intro}</p>
+          </div>
+        </div>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl bg-burgundy-50/70 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">{review.dispatcher}</p>
+            <p className="mt-2 text-sm font-semibold text-charcoal">
+              {practiceResults.dispatcher
+                ? `${practiceResults.dispatcher.score} / ${practiceResults.dispatcher.total}`
+                : review.notDone}
+            </p>
+          </div>
+          <div className="rounded-xl bg-burgundy-50/70 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">{review.placement}</p>
+            <p className="mt-2 text-sm font-semibold text-charcoal">
+              {practiceResults.placementScore === null
+                ? review.notDone
+                : practiceResults.placementScore === 1 ? review.correct : review.improve}
+            </p>
+          </div>
+        </div>
+        <div className="mt-5 rounded-xl border border-coral/25 bg-coral-light/20 p-4">
+          <h3 className="text-sm font-bold text-charcoal">{review.improveTitle}</h3>
+          {practiceResults.dispatcher && practiceResults.dispatcher.score === practiceResults.dispatcher.total && practiceResults.placementScore === 1 ? (
+            <p className="mt-1.5 text-sm leading-relaxed text-charcoal/75">{review.ready}</p>
+          ) : (
+            <ul className="mt-2 space-y-2 text-sm leading-relaxed text-charcoal/75">
+              {(!practiceResults.dispatcher || practiceResults.dispatcher.score < practiceResults.dispatcher.total) && <li>{review.reviewCall}</li>}
+              {practiceResults.placementScore !== 1 && <li>{review.improve}</li>}
+            </ul>
+          )}
+        </div>
+      </section>
     </StageShell>
   );
 }
