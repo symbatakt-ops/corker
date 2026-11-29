@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { cn } from "../../lib/utils";
-import { OrnamentDivider } from "../Ornaments";
+import { OrnamentDivider, OrnamentHeader } from "../Ornaments";
 import { ProgressNav } from "./ProgressNav";
 import type { Progress, StageId } from "../../types";
 
@@ -44,6 +44,8 @@ export function StageShell({
         </span>
         <span>{t.stages[stageId].name}</span>
       </div>
+
+      <OrnamentHeader className="mx-auto my-5 max-w-lg opacity-80" />
 
       {/* Progress nav */}
       {showNav && (

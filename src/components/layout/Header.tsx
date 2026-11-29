@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState } from "react";
 import { Menu, X, Globe, ChevronDown, UserRound } from "lucide-react";
 import { useI18n, languageLabels, type Language } from "../../i18n";
-import { HeartPulse } from "../Ornaments";
+import { HeartPulse, OrnamentCorner } from "../Ornaments";
 const AuthDialog = lazy(() => import("../AuthDialog").then((module) => ({ default: module.AuthDialog })));
 import { Button } from "../ui/button";
 import { cn } from "../../lib/utils";
@@ -43,6 +43,7 @@ export function Header({ onNavigate, onStart, activeStage }: HeaderProps) {
           <span className="font-display text-2xl font-extrabold tracking-tight text-burgundy-500">
             {t.nav.brand}
           </span>
+          <OrnamentCorner className="hidden h-7 w-7 opacity-75 sm:block" />
         </button>
 
         {/* Desktop nav */}

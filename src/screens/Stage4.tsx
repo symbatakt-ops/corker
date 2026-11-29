@@ -41,15 +41,15 @@ export function Stage4({ progress, onNavigate }: Stage4Props) {
       </header>
 
       {/* Setup cards */}
-      <section className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <section className="mt-8 grid grid-cols-1 divide-y divide-burgundy-100 sm:grid-cols-2 sm:divide-y-0 sm:divide-x">
         {cards.map((card, i) => {
           const Icon = card.icon;
           return (
             <div
               key={i}
-              className="flex flex-col gap-3 rounded-2xl border border-burgundy-100 bg-white p-6"
+              className="flex flex-col gap-3 py-5 sm:px-5"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-burgundy-50 text-burgundy-500">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-burgundy-50 text-burgundy-500">
                 <Icon className="h-5 w-5" />
               </span>
               <h3 className="text-base font-bold text-charcoal">{card.title}</h3>
@@ -61,14 +61,14 @@ export function Stage4({ progress, onNavigate }: Stage4Props) {
 
       {/* Camera framing illustration */}
       <section className="mt-8">
-        <div className="grid grid-cols-1 gap-6 rounded-2xl border border-burgundy-100 bg-palepink/50 p-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 py-4 lg:grid-cols-2">
           {/* Correct framing */}
           <div>
             <div className="flex items-center gap-2 text-sm font-bold text-burgundy-500">
               <Check className="h-4 w-4" />
               {s.framingTitle}
             </div>
-            <div className="mt-3 flex h-48 items-center justify-center rounded-xl border-2 border-burgundy-500 bg-gradient-to-b from-cream to-palepink">
+            <div className="mt-3 flex h-48 items-center justify-center">
               <svg viewBox="0 0 120 160" className="h-40" fill="none">
                 <rect x="40" y="8" width="40" height="36" rx="18" fill="#E8A87C" />
                 <path d="M38 44 L82 44 L90 90 L30 90 Z" fill="#991B2B" />

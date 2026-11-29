@@ -62,23 +62,23 @@ export function Stage6({ progress, onNavigate }: Stage6Props) {
       >
         <div className="mx-auto max-w-2xl">
           {/* Score header */}
-          <div className="rounded-3xl bg-gradient-to-br from-burgundy-500 to-burgundy-600 p-8 text-center text-white">
-            <Award className="mx-auto h-12 w-12 text-coral-light" />
+          <div className="border-y border-burgundy-100 py-8 text-center text-charcoal">
+            <Award className="mx-auto h-12 w-12 text-burgundy-500" />
             <h1 className="mt-4 font-display text-3xl font-extrabold">{s.scoreTitle}</h1>
-            <p className="mt-2 text-white/85">
+            <p className="mt-2 text-charcoal/75">
               {s.scoreLead.replace("{score}", String(score)).replace("{total}", String(total))}
             </p>
-            <div className="mx-auto mt-6 h-3 max-w-xs overflow-hidden rounded-full bg-white/20">
+            <div className="mx-auto mt-6 h-3 max-w-xs overflow-hidden rounded-full bg-burgundy-50">
               <div
-                className="h-full rounded-full bg-white transition-all duration-700"
+                className="h-full rounded-full bg-burgundy-500 transition-all duration-700"
                 style={{ width: `${(score / total) * 100}%` }}
               />
             </div>
-            <p className="mt-2 text-sm font-bold">{Math.round((score / total) * 100)}%</p>
+            <p className="mt-2 text-sm font-bold text-burgundy-500">{Math.round((score / total) * 100)}%</p>
           </div>
 
           {/* Completion */}
-          <div className="mt-6 rounded-2xl border border-burgundy-100 bg-white p-6">
+          <div className="mt-6 border-l-2 border-burgundy-200 py-2 pl-5">
             <h2 className="font-display text-xl font-bold text-charcoal">{s.completeTitle}</h2>
             <p className="mt-2 text-sm leading-relaxed text-charcoal/70">{s.completeLead}</p>
           </div>
@@ -96,8 +96,8 @@ export function Stage6({ progress, onNavigate }: Stage6Props) {
                   <div
                     key={i}
                     className={cn(
-                      "rounded-xl border p-4",
-                      correct ? "border-burgundy-200 bg-burgundy-50/40" : "border-coral/30 bg-coral-light/20",
+                      "border-l-2 py-3 pl-4",
+                      correct ? "border-burgundy-300" : "border-coral/70",
                     )}
                   >
                     <div className="flex items-start gap-3">
@@ -192,7 +192,7 @@ export function Stage6({ progress, onNavigate }: Stage6Props) {
       </div>
 
       {/* Question card */}
-      <div className="mt-5 rounded-2xl border border-burgundy-100 bg-white p-6 sm:p-8">
+      <div className="mt-5 border-y border-burgundy-100 py-6 sm:py-8">
         <h2 className="font-display text-lg font-bold text-charcoal sm:text-xl">{q.q}</h2>
 
         <div className="mt-5 space-y-2.5">

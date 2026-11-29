@@ -36,7 +36,7 @@ const copy = {
     result: "You chose {score} of {total} responses that help a dispatcher act quickly.",
     restart: "Try the call again",
     handTitle: "Try hand placement",
-    handIntro: "Select the lower half of the breastbone, in the centre of the chest. This is a visual learning exercise, not a physical manikin.",
+    handIntro: "Place the heel of one hand on the lower half of the breastbone, put your other hand on top and interlock your fingers. Then select the centre of the chest. Visual exercise only—not a physical manikin.",
     sternum: "Breastbone",
     selectZone: "Select a hand placement zone",
     upper: "Upper chest",
@@ -77,7 +77,7 @@ const copy = {
     result: "Вы выбрали {score} из {total} ответов, которые помогают диспетчеру действовать быстрее.",
     restart: "Повторить звонок",
     handTitle: "Потренируйте положение рук",
-    handIntro: "Выберите нижнюю половину грудины по центру грудной клетки. Это визуальное упражнение, а не манекен для практики.",
+    handIntro: "Положите основание ладони на нижнюю половину грудины, вторую руку сверху и переплетите пальцы. Затем выберите центр грудной клетки. Это только визуальное упражнение, не манекен.",
     sternum: "Грудина",
     selectZone: "Выберите место для рук",
     upper: "Верх груди",
@@ -118,7 +118,7 @@ const copy = {
     result: "Диспетчерге көмектесетін {total} жауаптың {score}-ын таңдадыңыз.",
     restart: "Қоңырауды қайталау",
     handTitle: "Қол орналасуын жаттықтыру",
-    handIntro: "Төс сүйегінің төменгі жартысын, кеуденің ортасын таңдаңыз. Бұл — көрнекі жаттығу, манекендегі физикалық тәжірибе емес.",
+    handIntro: "Алақанның түбін төс сүйегінің төменгі жартысына қойып, екінші қолды үстіне қойыңыз да, саусақтарыңызды айқастырыңыз. Содан кейін кеуде ортасын таңдаңыз. Бұл — тек көрнекі жаттығу, манекендегі тәжірибе емес.",
     sternum: "Төс сүйегі",
     selectZone: "Қолды қою орнын таңдаңыз",
     upper: "Кеуденің жоғарғы бөлігі",
@@ -135,10 +135,10 @@ const copy = {
 
 const correctAnswers = [0, 0, 0] as const;
 const zones = [
-  { key: "upper", x: "50%", y: "27%", correct: false },
-  { key: "left", x: "29%", y: "53%", correct: false },
-  { key: "lower", x: "50%", y: "61%", correct: true },
-  { key: "abdomen", x: "71%", y: "77%", correct: false },
+  { key: "upper", x: "50%", y: "39%", correct: false },
+  { key: "left", x: "36%", y: "55%", correct: false },
+  { key: "lower", x: "50%", y: "63%", correct: true },
+  { key: "abdomen", x: "64%", y: "77%", correct: false },
 ] as const;
 
 export function EmergencyCallPractice({ lang, onComplete }: SimulationProps) {
@@ -171,21 +171,21 @@ export function EmergencyCallPractice({ lang, onComplete }: SimulationProps) {
   };
 
   return (
-    <section aria-labelledby="call-practice-title" className="mt-6 overflow-hidden rounded-2xl border border-burgundy-100 bg-white">
-      <div className="flex items-start gap-3 border-b border-burgundy-100 bg-palepink/50 p-4 sm:p-5">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-burgundy-500 text-white"><PhoneCall className="h-5 w-5" /></span>
+    <section aria-labelledby="call-practice-title" className="mt-7">
+      <div className="flex items-start gap-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-burgundy-500 text-white"><PhoneCall className="h-5 w-5" /></span>
         <div>
           <h4 id="call-practice-title" className="text-sm font-bold text-charcoal">{text.callTitle}</h4>
           <p className="mt-1 text-sm leading-relaxed text-charcoal/70">{text.callIntro}</p>
         </div>
       </div>
-      <div className="p-4 sm:p-5">
+      <div className="mt-5">
         {!started ? (
           <button type="button" onClick={() => setStarted(true)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-burgundy-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-burgundy-600">
             <PhoneCall className="h-4 w-4" />{text.startCall}
           </button>
         ) : (
-          <div className="mx-auto max-w-lg overflow-hidden rounded-3xl border border-charcoal/10 bg-[#f8f7f5] shadow-sm">
+          <div className="mx-auto max-w-lg">
             <div className="flex items-center justify-between bg-charcoal px-4 py-3 text-white">
               <span className="flex items-center gap-2 text-xs font-semibold tracking-wide"><span className="size-2 rounded-full bg-coral" />{text.callConnected}</span>
               <Headset className="h-4 w-4 text-white/75" />
@@ -234,11 +234,13 @@ export function HandPlacementPractice({ lang, onComplete }: SimulationProps) {
   const [attempts, setAttempts] = useState(0);
   const [complete, setComplete] = useState(false);
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null);
+  const [selectedZone, setSelectedZone] = useState<string | null>(null);
 
-  const chooseZone = (correct: boolean) => {
+  const chooseZone = (zoneKey: string, correct: boolean) => {
     if (complete) return;
     const nextAttempts = attempts + 1;
     setAttempts(nextAttempts);
+    setSelectedZone(zoneKey);
     setLastCorrect(correct);
     if (correct) {
       setComplete(true);
@@ -252,44 +254,50 @@ export function HandPlacementPractice({ lang, onComplete }: SimulationProps) {
     setAttempts(0);
     setComplete(false);
     setLastCorrect(null);
+    setSelectedZone(null);
     onComplete?.(0, 0);
   };
 
   return (
-    <section aria-labelledby="hand-practice-title" className="mt-6 overflow-hidden rounded-2xl border border-burgundy-100 bg-white">
-      <div className="flex items-start gap-3 border-b border-burgundy-100 bg-palepink/50 p-4 sm:p-5">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-burgundy-50 text-burgundy-500"><MapPin className="h-5 w-5" /></span>
+    <section aria-labelledby="hand-practice-title" className="mt-7">
+      <div className="flex items-start gap-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-burgundy-50 text-burgundy-500"><MapPin className="h-5 w-5" /></span>
         <div>
           <h4 id="hand-practice-title" className="text-sm font-bold text-charcoal">{text.handTitle}</h4>
-          <p className="mt-1 text-sm leading-relaxed text-charcoal/70">{text.handIntro}</p>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-charcoal/70">{text.handIntro}</p>
         </div>
       </div>
-      <div className="grid gap-5 p-4 sm:grid-cols-[1fr_auto] sm:items-center sm:p-5">
-        <div>
-          <div className="relative mx-auto aspect-[4/3] w-full max-w-sm overflow-hidden rounded-[3rem] border-2 border-burgundy-100 bg-[#f6ece8]" role="group" aria-label={text.selectZone}>
-            <div className="absolute inset-x-[22%] top-[7%] h-[88%] rounded-[45%_45%_40%_40%] border border-burgundy-100 bg-[#efded7]" />
-            <div className="absolute inset-x-[34%] top-[19%] h-[53%] rounded-[50%] border border-dashed border-burgundy-300/70" />
-            <div className="absolute left-1/2 top-[11%] -translate-x-1/2 text-[10px] font-semibold uppercase tracking-[0.15em] text-charcoal/55">{text.sternum}</div>
-            {zones.map((zone) => (
+      <div className="mt-5 grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_16rem] sm:gap-8">
+        <div className="relative mx-auto aspect-[5/4] w-full max-w-xl" role="group" aria-label={text.selectZone}>
+          <svg viewBox="0 0 520 420" className="absolute inset-0 h-full w-full" aria-hidden="true">
+            <path d="M205 24c-5 27-2 48-24 63-22 14-74 19-107 43-24 17-37 48-54 88l-14 33c-5 12 1 24 12 29l55 25 34-44 12 121c43 20 92 30 141 30s98-10 141-30l12-121 34 44 55-25c11-5 17-17 12-29l-14-33c-17-40-30-71-54-88-33-24-85-29-107-43-22-15-19-36-24-63-43 19-113 19-156 0Z" fill="#F1D8CA" stroke="#8A665B" strokeWidth="4" strokeLinejoin="round" />
+            <path d="M112 153c44-16 93-11 139 17m157-17c-44-16-93-11-139 17M120 184c44-17 91-12 132 15m148-15c-44-17-91-12-132 15M126 216c42-16 86-11 126 14m136-14c-42-16-86-11-126 14M151 270c31 19 62 29 109 31m109-31c-31 19-62 29-109 31" fill="none" stroke="#C49A88" strokeWidth="4" strokeLinecap="round" />
+            <path d="M258 126v175m-17-151h34m-34 31h34m-34 31h34m-34 31h34" fill="none" stroke="#A67F71" strokeWidth="3" strokeLinecap="round" />
+            <path d="M236 88q24 10 48 0" fill="none" stroke="#A67F71" strokeWidth="3" strokeLinecap="round" />
+          </svg>
+          {zones.map((zone) => {
+            const isSelected = selectedZone === zone.key;
+            const showCorrect = zone.correct && complete;
+            const showIncorrect = isSelected && lastCorrect === false;
+            return (
               <button
                 key={zone.key}
                 type="button"
                 disabled={complete}
-                onClick={() => chooseZone(zone.correct)}
+                onClick={() => chooseZone(zone.key, zone.correct)}
                 aria-label={text[zone.key]}
-                aria-pressed={zone.correct && complete}
-                className={`absolute z-10 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-md transition hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-coral/60 disabled:cursor-default ${zone.correct && complete ? "bg-burgundy-500" : lastCorrect === false ? "bg-coral" : "bg-burgundy-300 hover:bg-burgundy-500"}`}
+                aria-pressed={isSelected}
+                className={`absolute z-10 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white shadow-sm transition hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-coral/60 disabled:cursor-default ${showCorrect ? "bg-burgundy-500 text-white" : showIncorrect ? "bg-coral text-white" : "bg-burgundy-400/75 text-white hover:bg-burgundy-600"}`}
                 style={{ left: zone.x, top: zone.y }}
               >
-                {zone.correct && complete ? <Check className="mx-auto h-4 w-4 text-white" /> : null}
-                {!zone.correct && lastCorrect === false && attempts > 0 ? <X className="mx-auto h-4 w-4 text-white" /> : null}
+                {showCorrect ? <Check className="h-4 w-4" /> : showIncorrect ? <X className="h-4 w-4" /> : <span className="sr-only">{text.selectZone}</span>}
               </button>
-            ))}
-          </div>
+            );
+          })}
           <p className="sr-only" aria-live="polite">{lastCorrect === null ? "" : lastCorrect ? text.correctPlace : text.wrongPlace}</p>
         </div>
         <div className="sm:max-w-xs">
-          <p className={`rounded-xl p-3 text-sm leading-relaxed ${lastCorrect ? "bg-burgundy-50 text-burgundy-500" : lastCorrect === false ? "bg-coral-light/30 text-coral-dark" : "bg-burgundy-50/50 text-charcoal/70"}`}>
+          <p className={`text-sm leading-relaxed ${lastCorrect ? "text-burgundy-500" : lastCorrect === false ? "text-coral-dark" : "text-charcoal/70"}`} role="status" aria-live="polite">
             {complete ? text.correctPlace : lastCorrect === false ? text.wrongPlace : text.selectZone}
           </p>
           <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-charcoal/50">{text.attempts}: {attempts}</p>

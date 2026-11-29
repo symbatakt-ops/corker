@@ -129,10 +129,9 @@
   transform-origin: top center;
 }
 
-.cc-ornament-image {
-  display: block;
-  filter: brightness(0) saturate(100%) invert(17%) sepia(38%) saturate(2670%) hue-rotate(333deg) brightness(82%) contrast(98%);
-}
+  .cc-ornament-image {
+    display: block;
+  }
 
 /* Scrollbar refinement */
 ::-webkit-scrollbar { width: 10px; height: 10px; }

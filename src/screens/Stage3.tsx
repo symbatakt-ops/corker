@@ -11,16 +11,17 @@ import type { Progress, StageId } from "../types";
 type Stage3Props = {
   progress: Progress;
   onNavigate: (stage: StageId) => void;
+  focusHandPlacement: boolean;
   onDialogueComplete: (score: number, total: number) => void;
   onHandPlacementComplete: (score: number, attempts: number) => void;
 };
 
 const stepIcons = [ShieldCheck, UserCheck, Activity, Phone, Hand, Heart];
 
-export function Stage3({ progress, onNavigate, onDialogueComplete, onHandPlacementComplete }: Stage3Props) {
+export function Stage3({ progress, onNavigate, focusHandPlacement, onDialogueComplete, onHandPlacementComplete }: Stage3Props) {
   const { t, lang } = useI18n();
   const s = t.stage3;
-  const [openStep, setOpenStep] = useState<number>(0);
+  const [openStep, setOpenStep] = useState<number>(() => focusHandPlacement ? 4 : 0);
   const [metronomeOn, setMetronomeOn] = useState(false);
   const [beat, setBeat] = useState(false);
   const beatRef = useRef<number | null>(null);
@@ -57,7 +58,7 @@ export function Stage3({ progress, onNavigate, onDialogueComplete, onHandPlaceme
       </header>
 
       {/* Steps accordion */}
-      <section className="mt-8 space-y-3">
+      <section className="mt-8 border-y border-burgundy-100">
         {s.steps.map((step, i) => {
           const open = openStep === i;
           const Icon = stepIcons[i] ?? ShieldCheck;
@@ -65,8 +66,8 @@ export function Stage3({ progress, onNavigate, onDialogueComplete, onHandPlaceme
             <div
               key={step.id}
               className={cn(
-                "overflow-hidden rounded-2xl border bg-white transition-all",
-                open ? "border-burgundy-300 shadow-sm" : "border-burgundy-100",
+                "overflow-hidden border-b border-burgundy-100 transition-colors last:border-b-0",
+                open && "border-burgundy-300",
               )}
             >
               <button
@@ -76,7 +77,7 @@ export function Stage3({ progress, onNavigate, onDialogueComplete, onHandPlaceme
               >
                 <span
                   className={cn(
-                    "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors",
+                    "flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors",
                     open ? "bg-burgundy-500 text-white" : "bg-burgundy-50 text-burgundy-500",
                   )}
                 >
@@ -115,7 +116,7 @@ export function Stage3({ progress, onNavigate, onDialogueComplete, onHandPlaceme
       <OrnamentDivider className="my-10 text-burgundy-300" />
 
       {/* Metronome */}
-      <section className="rounded-3xl border border-burgundy-100 bg-gradient-to-br from-palepink to-cream p-6 sm:p-10">
+      <section className="py-6 sm:py-10">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
           <div>
             <div className="flex items-center gap-2 text-sm font-semibold text-burgundy-500">

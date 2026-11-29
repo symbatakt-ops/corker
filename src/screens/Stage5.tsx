@@ -124,9 +124,9 @@ export function Stage5({ progress, onNavigate, practiceResults }: Stage5Props) {
     motion > 0.05 ? "ok" : motion > 0.02 ? "warn" : "poor";
 
   const feedbackCfg = {
-    ok: { color: "text-burgundy-500", bg: "bg-burgundy-50", icon: Check },
-    warn: { color: "text-coral-dark", bg: "bg-coral-light/30", icon: AlertCircle },
-    poor: { color: "text-charcoal/50", bg: "bg-burgundy-50/40", icon: Clock },
+    ok: { color: "text-burgundy-500", border: "border-burgundy-300", icon: Check },
+    warn: { color: "text-coral-dark", border: "border-coral", icon: AlertCircle },
+    poor: { color: "text-charcoal/50", border: "border-burgundy-100", icon: Clock },
   };
 
   const postureCfg = feedbackCfg[postureLevel];
@@ -230,14 +230,14 @@ export function Stage5({ progress, onNavigate, practiceResults }: Stage5Props) {
 
         {/* Feedback panel */}
         <div className="lg:col-span-2">
-          <div className="rounded-2xl border border-burgundy-100 bg-white p-5">
+          <div className="py-5">
             <h3 className="flex items-center gap-2 text-sm font-bold text-charcoal">
               <HeartPulse className="h-4 w-4 text-burgundy-500" />
               {s.liveFeedback}
             </h3>
 
             {/* Posture */}
-            <div className={cn("mt-4 rounded-xl p-3", postureCfg.bg)}>
+            <div className={cn("mt-4 border-l-2 py-2 pl-3", postureCfg.border)}>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-charcoal/50">
                 {s.posture}
               </div>
@@ -254,7 +254,7 @@ export function Stage5({ progress, onNavigate, practiceResults }: Stage5Props) {
             </div>
 
             {/* Rhythm */}
-            <div className={cn("mt-3 rounded-xl p-3", rhythmCfg.bg)}>
+            <div className={cn("mt-3 border-l-2 py-2 pl-3", rhythmCfg.border)}>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-charcoal/50">
                 {s.rhythm}
               </div>
@@ -282,7 +282,7 @@ export function Stage5({ progress, onNavigate, practiceResults }: Stage5Props) {
           </div>
 
           {/* Compression guide */}
-          <div className="mt-4 rounded-2xl border border-burgundy-100 bg-palepink/50 p-5">
+          <div className="mt-4 border-t border-burgundy-100 py-5">
             <h3 className="text-sm font-bold text-burgundy-500">{s.compressionGuide}</h3>
             <p className="mt-1.5 text-sm leading-relaxed text-charcoal/70">{s.guideBody}</p>
             <div className="mt-4 flex justify-center">
@@ -295,21 +295,21 @@ export function Stage5({ progress, onNavigate, practiceResults }: Stage5Props) {
       <OrnamentDivider className="my-8 text-burgundy-300" />
 
       {/* Disclaimer */}
-      <div className="rounded-xl border-l-4 border-coral bg-palepink/60 p-4">
+      <div className="border-l-2 border-coral py-2 pl-4">
         <p className="text-sm text-charcoal/80">{s.note}</p>
         <p className="mt-1 text-sm font-semibold text-burgundy-500">{s.noteStrong}</p>
       </div>
 
-      <section aria-labelledby="practice-review-title" className="mt-8 rounded-2xl border border-burgundy-100 bg-white p-5 sm:p-7">
+      <section aria-labelledby="practice-review-title" className="mt-8 border-y border-burgundy-100 py-6 sm:py-7">
         <div className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-burgundy-50 text-burgundy-500"><Check className="h-5 w-5" /></span>
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-burgundy-50 text-burgundy-500"><Check className="h-5 w-5" /></span>
           <div>
             <h2 id="practice-review-title" className="font-display text-xl font-bold text-charcoal">{review.title}</h2>
             <p className="mt-1 text-sm leading-relaxed text-charcoal/65">{review.intro}</p>
           </div>
         </div>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl bg-burgundy-50/70 p-4">
+        <div className="mt-5 grid gap-3 divide-y divide-burgundy-100 sm:grid-cols-2 sm:divide-y-0 sm:divide-x">
+          <div className="py-3 sm:px-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">{review.dispatcher}</p>
             <p className="mt-2 text-sm font-semibold text-charcoal">
               {practiceResults.dispatcher
@@ -317,7 +317,7 @@ export function Stage5({ progress, onNavigate, practiceResults }: Stage5Props) {
                 : review.notDone}
             </p>
           </div>
-          <div className="rounded-xl bg-burgundy-50/70 p-4">
+          <div className="py-3 sm:px-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">{review.placement}</p>
             <p className="mt-2 text-sm font-semibold text-charcoal">
               {practiceResults.placementScore === null
@@ -326,7 +326,7 @@ export function Stage5({ progress, onNavigate, practiceResults }: Stage5Props) {
             </p>
           </div>
         </div>
-        <div className="mt-5 rounded-xl border border-coral/25 bg-coral-light/20 p-4">
+        <div className="mt-5 border-l-2 border-coral/50 py-2 pl-4">
           <h3 className="text-sm font-bold text-charcoal">{review.improveTitle}</h3>
           {practiceResults.dispatcher && practiceResults.dispatcher.score === practiceResults.dispatcher.total && practiceResults.placementScore === 1 ? (
             <p className="mt-1.5 text-sm leading-relaxed text-charcoal/75">{review.ready}</p>

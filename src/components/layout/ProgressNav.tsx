@@ -15,7 +15,7 @@ export function ProgressNav({ progress, onNavigate, compact = false }: ProgressN
   const percent = Math.round((completedCount / STAGE_IDS.length) * 100);
 
   return (
-    <div className="rounded-2xl border border-burgundy-100 bg-white/80 p-4 backdrop-blur-sm sm:p-5">
+    <div className="py-3">
       {/* Top row: label + percent */}
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">

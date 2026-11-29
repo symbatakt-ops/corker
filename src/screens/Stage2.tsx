@@ -38,7 +38,7 @@ export function Stage2({ progress, onNavigate }: Stage2Props) {
           <p className="mt-3 text-base leading-relaxed text-charcoal/80">{s.whatIsBody}</p>
         </div>
         <aside className="lg:col-span-2">
-          <div className="rounded-2xl border border-burgundy-100 bg-palepink p-6">
+          <div className="border-l-2 border-burgundy-200 py-2 pl-5">
             <div className="flex items-center gap-2 text-sm font-bold text-burgundy-500">
               <Info className="h-4 w-4" />
               {s.whenTitle}
@@ -64,11 +64,11 @@ export function Stage2({ progress, onNavigate }: Stage2Props) {
       <section>
         <h2 className="font-display text-2xl font-bold tracking-tight text-charcoal">{s.chainTitle}</h2>
         <p className="mt-2 max-w-2xl text-sm text-charcoal/70">{s.chainIntro}</p>
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 divide-y divide-burgundy-100 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {s.chain.map((link, i) => (
             <div
               key={i}
-              className="relative rounded-2xl border border-burgundy-100 bg-white p-5"
+              className="relative py-4 sm:px-3"
             >
               <ChainOfSurvivalIcon step={i} className="h-12 w-12" />
               <h3 className="mt-3 text-sm font-bold text-charcoal">{link.t}</h3>
@@ -86,12 +86,12 @@ export function Stage2({ progress, onNavigate }: Stage2Props) {
       {/* Key facts */}
       <section className="mt-10">
         <h2 className="font-display text-xl font-bold tracking-tight text-charcoal">{s.factsTitle}</h2>
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 divide-y divide-burgundy-100 md:grid-cols-3 md:divide-y-0 md:divide-x">
           {s.facts.map((fact, i) => (
-            <div key={i} className="rounded-2xl bg-burgundy-500 p-5 text-white">
-              <Zap className="h-5 w-5 text-coral-light" />
-              <h3 className="mt-2.5 text-sm font-bold">{fact.t}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-white/85">{fact.d}</p>
+            <div key={i} className="py-4 md:px-5">
+              <Zap className="h-5 w-5 text-burgundy-500" />
+              <h3 className="mt-2.5 text-sm font-bold text-charcoal">{fact.t}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-charcoal/70">{fact.d}</p>
             </div>
           ))}
         </div>
@@ -100,7 +100,7 @@ export function Stage2({ progress, onNavigate }: Stage2Props) {
       {/* Myths — progressive disclosure */}
       <section className="mt-10">
         <h2 className="font-display text-xl font-bold tracking-tight text-charcoal">{s.mythTitle}</h2>
-        <div className="mt-4 divide-y divide-burgundy-100 overflow-hidden rounded-2xl border border-burgundy-100 bg-white">
+        <div className="mt-4 divide-y divide-burgundy-100 border-y border-burgundy-100">
           {s.myths.map((myth, i) => {
             const open = mythOpen === i;
             return (
@@ -135,7 +135,7 @@ export function Stage2({ progress, onNavigate }: Stage2Props) {
 
       {/* Scientific sources — progressive disclosure */}
       <section className="mt-10">
-        <div className="rounded-2xl border border-burgundy-100 bg-palepink/50 p-6">
+        <div className="border-l-2 border-burgundy-200 py-2 pl-5">
           <div className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-burgundy-500" />
             <h2 className="font-display text-lg font-bold text-charcoal">{s.evidenceTitle}</h2>

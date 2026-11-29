@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, HeartPulse, Pause, Play, ShieldCheck, Sparkles, Target } from "lucide-react";
+import { ArrowRight, BookOpen, Hand, HeartPulse, Pause, Play, ShieldCheck, Sparkles, Target } from "lucide-react";
 import { useRef, useState } from "react";
 import { useI18n } from "../i18n";
 import { StageShell } from "../components/layout/StageShell";
@@ -9,9 +9,10 @@ import type { Progress, StageId } from "../types";
 type Stage1Props = {
   progress: Progress;
   onNavigate: (stage: StageId) => void;
+  onNavigateToHandPlacement: () => void;
 };
 
-export function Stage1({ progress, onNavigate }: Stage1Props) {
+export function Stage1({ progress, onNavigate, onNavigateToHandPlacement }: Stage1Props) {
   const { t, lang } = useI18n();
   const s = t.stage1;
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -74,6 +75,13 @@ export function Stage1({ progress, onNavigate }: Stage1Props) {
               <BookOpen className="h-4 w-4" />
               {s.whatIsCprCta}
             </button>
+            <button
+              onClick={onNavigateToHandPlacement}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/45 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-white/20"
+            >
+              <Hand className="h-4 w-4" />
+              {s.handPlacementCta}
+            </button>
           </div>
           <p className="mt-4 text-xs font-medium text-white/65">{s.pace}</p>
         </div>
@@ -89,9 +97,9 @@ export function Stage1({ progress, onNavigate }: Stage1Props) {
       </section>
 
       {/* Objective band */}
-      <section className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="flex items-start gap-3 rounded-2xl border border-burgundy-100 bg-white p-5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-burgundy-50 text-burgundy-500">
+      <section className="mt-8 grid grid-cols-1 divide-y divide-burgundy-100 md:grid-cols-3 md:divide-y-0 md:divide-x">
+        <div className="flex items-start gap-3 py-5 md:px-5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-burgundy-50 text-burgundy-500">
             <Target className="h-5 w-5" />
           </span>
           <div>
@@ -99,17 +107,17 @@ export function Stage1({ progress, onNavigate }: Stage1Props) {
             <p className="mt-1 text-sm leading-relaxed text-charcoal/70">{s.objectiveText}</p>
           </div>
         </div>
-        <div className="flex items-start gap-3 rounded-2xl border border-burgundy-100 bg-burgundy-500 p-5 text-white">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/15">
+        <div className="flex items-start gap-3 py-5 md:px-5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-burgundy-50 text-burgundy-500">
             <HeartPulse className="h-5 w-5" />
           </span>
           <div>
-            <h3 className="text-sm font-bold">{s.callout}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-white/85">{s.calloutSub}</p>
+            <h3 className="text-sm font-bold text-charcoal">{s.callout}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-charcoal/70">{s.calloutSub}</p>
           </div>
         </div>
-        <div className="flex items-start gap-3 rounded-2xl border border-burgundy-100 bg-white p-5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-burgundy-50 text-burgundy-500">
+        <div className="flex items-start gap-3 py-5 md:px-5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-burgundy-50 text-burgundy-500">
             <Sparkles className="h-5 w-5" />
           </span>
           <div>
@@ -126,16 +134,16 @@ export function Stage1({ progress, onNavigate }: Stage1Props) {
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-charcoal/70 sm:text-base">{s.structureIntro}</p>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 divide-y divide-burgundy-100 sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
           {cards.map((card, i) => {
             const Icon = card.icon;
             return (
               <button
                 key={i}
                 onClick={() => onNavigate(2)}
-                className="group flex flex-col gap-3 rounded-2xl border border-burgundy-100 bg-white p-6 text-left transition-all hover:border-burgundy-300 hover:shadow-md"
+                className="group flex flex-col gap-3 py-5 text-left transition-colors hover:text-burgundy-500 sm:px-5"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-burgundy-50 text-burgundy-500 transition-colors group-hover:bg-burgundy-500 group-hover:text-white">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full text-burgundy-500 transition-colors group-hover:text-burgundy-700">
                   <Icon className="h-6 w-6" />
                 </span>
                 <h3 className="text-base font-bold text-charcoal">{card.title}</h3>

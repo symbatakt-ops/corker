@@ -1,7 +1,7 @@
-import horizontalOrnament from "../assets/ornaments/Снимок_экрана_—_2026-11-29_в_20.01.58.png";
-import leftOrnament from "../assets/ornaments/Снимок_экрана_—_2026-11-29_в_20.06.41.png";
-import rightOrnament from "../assets/ornaments/Снимок_экрана_—_2026-11-29_в_20.06.49.png";
-import triangleOrnament from "../assets/ornaments/Снимок_экрана_—_2026-11-29_в_20.07.35.png";
+import horizontalOrnament from "../assets/ornaments/Снимок_экрана_—_2026-11-29_в_20.01.58-transparent.png";
+import leftOrnament from "../assets/ornaments/Снимок_экрана_—_2026-11-29_в_20.06.41-transparent.png";
+import rightOrnament from "../assets/ornaments/Снимок_экрана_—_2026-11-29_в_20.06.49-transparent.png";
+import triangleOrnament from "../assets/ornaments/Снимок_экрана_—_2026-11-29_в_20.07.35-transparent.png";
 
 type OrnamentProps = { className?: string };
 

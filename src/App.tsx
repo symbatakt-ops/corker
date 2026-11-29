@@ -33,12 +33,14 @@ function AppContent() {
     dispatcher: null,
     placementScore: null,
   });
+  const [focusHandPlacement, setFocusHandPlacement] = useState(false);
 
-  const handleNavigate = useCallback((stage: StageId) => {
+  const handleNavigate = useCallback((stage: StageId, focusHand = false) => {
+    setFocusHandPlacement(stage === 3 && focusHand);
     setProgress((prev) => {
       const statuses = { ...prev.statuses };
       statuses[stage] = statuses[stage] === "notStarted" ? "inProgress" : statuses[stage];
-      if (stage > 1) {
+      if (stage > 1 && !focusHand) {
         const prevStage = (stage - 1) as StageId;
         if (statuses[prevStage] !== "completed") statuses[prevStage] = "completed";
       }
@@ -78,7 +80,13 @@ function AppContent() {
   const renderStage = () => {
     switch (progress.currentStage) {
       case 1:
-        return <Stage1 progress={progress} onNavigate={handleNavigate} />;
+        return (
+          <Stage1
+            progress={progress}
+            onNavigate={handleNavigate}
+            onNavigateToHandPlacement={() => handleNavigate(3, true)}
+          />
+        );
       case 2:
         return <Stage2 progress={progress} onNavigate={handleNavigate} />;
       case 3:
@@ -86,6 +94,7 @@ function AppContent() {
           <Stage3
             progress={progress}
             onNavigate={handleNavigate}
+            focusHandPlacement={focusHandPlacement}
             onDialogueComplete={(score, total) => setPracticeResults((result) => ({ ...result, dispatcher: total === 0 ? null : { score, total } }))}
             onHandPlacementComplete={(score, attempts) => setPracticeResults((result) => ({ ...result, placementScore: attempts === 0 ? null : score }))}
           />
@@ -97,7 +106,13 @@ function AppContent() {
       case 6:
         return <Stage6 progress={progress} onNavigate={handleNavigate} />;
       default:
-        return <Stage1 progress={progress} onNavigate={handleNavigate} />;
+        return (
+          <Stage1
+            progress={progress}
+            onNavigate={handleNavigate}
+            onNavigateToHandPlacement={() => handleNavigate(3, true)}
+          />
+        );
     }
   };
 
