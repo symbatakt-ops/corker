@@ -2,6 +2,10 @@ import horizontalOrnament from "../assets/ornaments/Снимок_экрана_�
 import leftOrnament from "../assets/ornaments/Снимок_экрана_—_2026-11-29_в_20.06.41.png";
 import rightOrnament from "../assets/ornaments/Снимок_экрана_—_2026-11-29_в_20.06.49.png";
 import triangleOrnament from "../assets/ornaments/Снимок_экрана_—_2026-11-29_в_20.07.35.png";
+import heroOrnament from "../assets/ornaments/copy_09EE6959-9CFD-4D25-959B-405F1FD313D9.png";
+import brandMark from "../assets/ornaments/copy_623E4EC2-25D9-4A2B-BA87-EC1A05F21639.jpeg";
+import brandWordmark from "../assets/ornaments/copy_DEEC5269-866B-451A-B004-F757C6A7C741.jpeg";
+import largeTriangleOrnament from "../assets/ornaments/copy_21A1C976-87E2-4850-AB5F-0BD6F9131EC0.png";
 
 type OrnamentProps = { className?: string };
 
@@ -57,6 +61,26 @@ export function OrnamentAccent({ className = "" }: OrnamentProps) {
   return <OrnamentImage src={triangleOrnament} className={className} />;
 }
 
+export function HeroOrnament({ className = "" }: OrnamentProps) {
+  return <img src={heroOrnament} alt="" aria-hidden="true" className={`block object-contain mix-blend-multiply ${className}`} />;
+}
+
+export function LargeTriangleOrnament({ className = "" }: OrnamentProps) {
+  return (
+    <span className={`block overflow-hidden ${className}`} aria-hidden="true">
+      <img src={largeTriangleOrnament} alt="" className="h-[140%] w-full object-cover object-bottom" />
+    </span>
+  );
+}
+
+export function CorCprLogo({ className = "" }: OrnamentProps) {
+  return <img src={brandMark} alt="" aria-hidden="true" className={`object-cover object-center ${className}`} />;
+}
+
+export function CorCprWordmark({ className = "" }: OrnamentProps) {
+  return <img src={brandWordmark} alt="CorCPR" className={`object-cover object-center ${className}`} />;
+}
+
 export function OrnamentRow({ className = "" }: OrnamentProps) {
   return (
     <div className={`flex items-center justify-center gap-8 ${className}`} aria-hidden="true">
@@ -77,11 +101,4 @@ export function OrnamentGallery({ className = "" }: OrnamentProps) {
   );
 }
 
-export function HeartPulse({ className = "" }: OrnamentProps) {
-  return (
-    <svg className={className} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M16 28S4 20 4 12.5C4 8 7.5 4 12 4C14 4 15.5 5 16 6.5C16.5 5 18 4 20 4C24.5 4 28 8 28 12.5C28 20 16 28 16 28Z" fill="currentColor" />
-      <path d="M8 15H12L14 11L17 19L19 15H24" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X, Globe, ChevronDown } from "lucide-react";
 import { useI18n, languageLabels, type Language } from "../../i18n";
-import { HeartPulse, OrnamentHeader } from "../Ornaments";
+import { CorCprLogo, CorCprWordmark, OrnamentHeader } from "../Ornaments";
 import { Button } from "../ui/button";
 import { cn } from "../../lib/utils";
 import type { StageId } from "../../types";
@@ -34,12 +34,8 @@ export function Header({ onNavigate, onStart, activeStage }: HeaderProps) {
           className="flex shrink-0 items-center gap-2.5"
           aria-label={t.nav.brand}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-burgundy-500 text-white shadow-sm">
-            <HeartPulse className="h-6 w-6" />
-          </span>
-          <span className="font-display text-2xl font-extrabold tracking-tight text-burgundy-500">
-            {t.nav.brand}
-          </span>
+          <CorCprLogo className="h-10 w-10 rounded-xl" />
+          <CorCprWordmark className="h-9 w-[112px] sm:w-[132px]" />
         </button>
 
         {/* Desktop nav */}

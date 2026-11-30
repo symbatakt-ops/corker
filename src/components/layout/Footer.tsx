@@ -1,5 +1,5 @@
 import { useI18n } from "../../i18n";
-import { HeartPulse, OrnamentRow, OrnamentDivider } from "../Ornaments";
+import { CorCprLogo, CorCprWordmark, OrnamentRow, OrnamentDivider } from "../Ornaments";
 import type { StageId } from "../../types";
 
 type FooterProps = {
@@ -26,12 +26,8 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-burgundy-500">
-                <HeartPulse className="h-6 w-6" />
-              </span>
-              <span className="font-display text-2xl font-extrabold tracking-tight">
-                {t.nav.brand}
-              </span>
+              <CorCprLogo className="h-10 w-10 rounded-xl" />
+              <CorCprWordmark className="h-9 w-[132px]" />
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
               {t.footer.mission}
