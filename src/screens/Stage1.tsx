@@ -1,8 +1,8 @@
 import { ArrowRight, BookOpen, HeartPulse, ShieldCheck, Sparkles, Target } from "lucide-react";
 import { useI18n } from "../i18n";
 import { StageShell } from "../components/layout/StageShell";
-import { CprHeroIllustration } from "../components/Illustrations";
-import { OrnamentCorner, OrnamentRightCorner, OrnamentDivider } from "../components/Ornaments";
+import heroVideo from "../assets/hero-background.mp4";
+import { OrnamentDivider, OrnamentHeader } from "../components/Ornaments";
 import type { Progress, StageId } from "../types";
 
 type Stage1Props = {
@@ -23,45 +23,47 @@ export function Stage1({ progress, onNavigate }: Stage1Props) {
   return (
     <StageShell stageId={1} progress={progress} onNavigate={onNavigate} showNav={false} hideBack>
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-palepink via-cream to-palepink px-6 py-12 sm:px-12 sm:py-16">
-        <OrnamentCorner className="pointer-events-none absolute bottom-5 left-4 z-10 h-20 w-24 opacity-30 sm:bottom-8 sm:left-8 sm:h-24 sm:w-28" />
-        <OrnamentRightCorner className="pointer-events-none absolute bottom-5 right-4 z-10 h-20 w-24 opacity-30 sm:bottom-8 sm:right-8 sm:h-24 sm:w-28" />
+      <section className="relative isolate flex min-h-[620px] flex-col items-center justify-center overflow-hidden rounded-[2rem] bg-charcoal px-6 py-16 text-center sm:min-h-[680px] sm:px-12">
+        <video className="absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+          <source src={heroVideo} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/45 via-black/55 to-black/75" aria-hidden="true" />
+        <div className="absolute inset-x-0 top-0 -z-10 h-1/3 bg-gradient-to-b from-black/20 to-transparent" aria-hidden="true" />
 
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-          <div className="cc-animate-fade-up">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-burgundy-500">
-              {s.eyebrow}
-            </span>
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-charcoal sm:text-5xl lg:text-6xl">
-              <span className="block">{s.titleA}</span>
-              <span className="block text-burgundy-500">{s.titleB}</span>
-            </h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-charcoal/70 sm:text-lg">
-              {s.lead}
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <button
-                onClick={() => onNavigate(2)}
-                className="inline-flex items-center gap-2 rounded-xl bg-burgundy-500 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-burgundy-600 hover:shadow-md"
-              >
-                {s.startCta}
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => onNavigate(2)}
-                className="inline-flex items-center gap-2 rounded-xl border border-burgundy-200 bg-white px-6 py-3.5 text-sm font-semibold text-burgundy-500 transition-all hover:bg-burgundy-50"
-              >
-                <BookOpen className="h-4 w-4" />
-                {s.whatIsCprCta}
-              </button>
-            </div>
-            <p className="mt-4 text-xs font-medium text-charcoal/50">{s.pace}</p>
+        <div className="cc-animate-fade-up relative z-10 mx-auto flex max-w-4xl flex-col items-center">
+          <span className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm">
+            {s.eyebrow}
+          </span>
+          <h1 className="mt-7 font-display text-5xl font-extrabold leading-[1.04] tracking-tight text-white drop-shadow-md sm:text-6xl lg:text-7xl">
+            <span className="block">{s.titleA}</span>
+            <span className="mt-2 block text-[#ffd9d4]">{s.titleB}</span>
+          </h1>
+          <div className="mt-7 w-full max-w-2xl rounded-full bg-white/90 px-5 py-1 shadow-[0_12px_50px_rgba(0,0,0,0.22)] sm:px-10">
+            <OrnamentHeader className="py-0" />
           </div>
-
-          <div className="cc-animate-fade-scale" style={{ ["--cc-delay" as string]: "0.15s" }}>
-            <CprHeroIllustration className="w-full rounded-2xl shadow-lg" />
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+            {s.lead}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button
+              onClick={() => onNavigate(2)}
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-burgundy-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:bg-burgundy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-burgundy-600"
+            >
+              {s.startCta}
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => onNavigate(2)}
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/40 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <BookOpen className="h-4 w-4" />
+              {s.whatIsCprCta}
+            </button>
           </div>
+          <p className="mt-5 text-xs font-medium text-white/75">{s.pace}</p>
         </div>
+        <div className="pointer-events-none absolute bottom-5 left-5 size-16 rounded-full border border-white/20 sm:bottom-8 sm:left-8 sm:size-24" aria-hidden="true" />
+        <div className="pointer-events-none absolute right-7 top-7 size-10 rotate-45 border border-white/20 sm:right-12 sm:top-12 sm:size-14" aria-hidden="true" />
       </section>
 
       {/* Objective band */}

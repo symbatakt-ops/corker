@@ -29,10 +29,7 @@ function AppContent() {
     setProgress((prev) => {
       const statuses = { ...prev.statuses };
       statuses[stage] = statuses[stage] === "notStarted" ? "inProgress" : statuses[stage];
-      if (stage > 1) {
-        const prevStage = (stage - 1) as StageId;
-        if (statuses[prevStage] !== "completed") statuses[prevStage] = "completed";
-      }
+      if (stage === prev.currentStage + 1) statuses[prev.currentStage] = "completed";
       return { currentStage: stage, statuses };
     });
     window.scrollTo({ top: 0, behavior: "smooth" });

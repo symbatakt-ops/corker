@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Camera, Check, Eye, Lightbulb, Lock, SpaceIcon, Square, X, ShieldAlert } from "lucide-react";
+import { Camera, Check, Eye, Lightbulb, Lock, SpaceIcon, X, ShieldAlert } from "lucide-react";
 import { useI18n } from "../i18n";
 import { StageShell } from "../components/layout/StageShell";
 import { OrnamentDivider, OrnamentAccent } from "../components/Ornaments";
@@ -96,7 +96,7 @@ export function Stage4({ progress, onNavigate }: Stage4Props) {
                   ) : (
                     <X className="mt-0.5 h-4 w-4 shrink-0 text-coral" />
                   )}
-                  <span>{l.can ?? l.cannot}</span>
+                  <span>{"can" in l ? l.can : l.cannot}</span>
                 </li>
               ))}
             </ul>

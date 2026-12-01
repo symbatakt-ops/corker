@@ -4,6 +4,8 @@ import { useI18n } from "../i18n";
 import { StageShell } from "../components/layout/StageShell";
 import { OrnamentDivider } from "../components/Ornaments";
 import { CompressionCircle } from "../components/Illustrations";
+import { CallSimulation } from "../components/CallSimulation";
+import { HandPlacementSimulation } from "../components/HandPlacementSimulation";
 import { cn } from "../lib/utils";
 import type { Progress, StageId } from "../types";
 
@@ -18,6 +20,7 @@ export function Stage3({ progress, onNavigate }: Stage3Props) {
   const { t } = useI18n();
   const s = t.stage3;
   const [openStep, setOpenStep] = useState<number>(0);
+  const [activeSimulation, setActiveSimulation] = useState<"call" | "hands" | null>(null);
   const [metronomeOn, setMetronomeOn] = useState(false);
   const [beat, setBeat] = useState(false);
   const beatRef = useRef<number | null>(null);
@@ -100,6 +103,34 @@ export function Stage3({ progress, onNavigate }: Stage3Props) {
                       </li>
                     ))}
                   </ul>
+                  {step.id === "call" && (
+                    <div className="mt-5">
+                      <button
+                        type="button"
+                        onClick={() => setActiveSimulation(activeSimulation === "call" ? null : "call")}
+                        aria-expanded={activeSimulation === "call"}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-burgundy-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-burgundy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-500 focus-visible:ring-offset-2"
+                      >
+                        <Phone className="size-4" />
+                        {s.simulations.callCta}
+                      </button>
+                      {activeSimulation === "call" && <CallSimulation copy={s.simulations.call} />}
+                    </div>
+                  )}
+                  {step.id === "position" && (
+                    <div className="mt-5">
+                      <button
+                        type="button"
+                        onClick={() => setActiveSimulation(activeSimulation === "hands" ? null : "hands")}
+                        aria-expanded={activeSimulation === "hands"}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-burgundy-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-burgundy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-500 focus-visible:ring-offset-2"
+                      >
+                        <Hand className="size-4" />
+                        {s.simulations.handCta}
+                      </button>
+                      {activeSimulation === "hands" && <HandPlacementSimulation copy={s.simulations.hands} />}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
