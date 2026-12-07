@@ -1,4 +1,5 @@
 import horizontalOrnament from "../assets/ornaments/transparent/horizontal.png";
+import headerOrnamentBand from "../assets/ornaments/header-band.png";
 import leftOrnament from "../assets/ornaments/transparent/left.png";
 import rightOrnament from "../assets/ornaments/transparent/right.png";
 import triangleOrnament from "../assets/ornaments/transparent/triangle.png";
@@ -28,9 +29,9 @@ function OrnamentImage({ src, className = "", alt = "" }: OrnamentImageProps) {
 export function OrnamentHeader({ className = "" }: OrnamentProps) {
   return (
     <div className={`flex items-center gap-4 px-4 sm:gap-6 ${className}`} aria-hidden="true">
-      <span className="h-px flex-1 bg-gradient-to-r from-transparent to-burgundy-200" />
-      <OrnamentImage src={horizontalOrnament} className="h-10 w-[150px] sm:h-12 sm:w-[170px]" />
-      <span className="h-px flex-1 bg-gradient-to-l from-transparent to-burgundy-200" />
+      <span className="h-px min-w-0 flex-1 bg-gradient-to-r from-transparent to-burgundy-200" />
+      <img src={headerOrnamentBand} alt="" className="block h-auto w-full max-w-2xl object-contain" />
+      <span className="h-px min-w-0 flex-1 bg-gradient-to-l from-transparent to-burgundy-200" />
     </div>
   );
 }

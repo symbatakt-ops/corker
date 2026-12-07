@@ -3,7 +3,6 @@ import { useI18n } from "../i18n";
 import { StageShell } from "../components/layout/StageShell";
 import heroVideo from "../assets/hero-background.mp4";
 import { OrnamentDivider } from "../components/Ornaments";
-import headerOrnamentBand from "../assets/ornaments/header-band.png";
 import type { Progress, StageId } from "../types";
 
 type Stage1Props = {
@@ -39,12 +38,6 @@ export function Stage1({ progress, onNavigate }: Stage1Props) {
             <span className="block">{s.titleA}</span>
             <span className="mt-2 block text-[#ffd9d4]">{s.titleB}</span>
           </h1>
-          <img
-            src={headerOrnamentBand}
-            alt=""
-            aria-hidden="true"
-            className="mt-7 block h-auto w-full object-contain"
-          />
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
             {s.lead}
           </p>
