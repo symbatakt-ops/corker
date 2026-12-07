@@ -134,6 +134,43 @@
   mix-blend-mode: multiply;
 }
 
+.cc-ornament-conveyor {
+  width: 100%;
+  overflow: hidden;
+}
+
+.cc-ornament-conveyor__track {
+  display: flex;
+  width: max-content;
+  animation: cc-ornament-conveyor 70s linear infinite;
+  will-change: transform;
+}
+
+.cc-ornament-conveyor__group {
+  display: flex;
+  flex: none;
+}
+
+.cc-ornament-conveyor__image {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 2rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+@keyframes cc-ornament-conveyor {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-ornament-conveyor__track {
+    animation: none;
+    will-change: auto;
+  }
+}
+
 /* Scrollbar refinement */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--cc-pale-pink); }
