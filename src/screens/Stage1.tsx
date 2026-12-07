@@ -2,7 +2,8 @@ import { ArrowRight, BookOpen, HeartPulse, ShieldCheck, Sparkles, Target } from 
 import { useI18n } from "../i18n";
 import { StageShell } from "../components/layout/StageShell";
 import heroVideo from "../assets/hero-background.mp4";
-import { OrnamentDivider, OrnamentHeader } from "../components/Ornaments";
+import { OrnamentDivider } from "../components/Ornaments";
+import headerOrnamentBand from "../assets/ornaments/header-band.png";
 import type { Progress, StageId } from "../types";
 
 type Stage1Props = {
@@ -38,9 +39,12 @@ export function Stage1({ progress, onNavigate }: Stage1Props) {
             <span className="block">{s.titleA}</span>
             <span className="mt-2 block text-[#ffd9d4]">{s.titleB}</span>
           </h1>
-          <div className="mt-7 w-full max-w-2xl rounded-full bg-white/90 px-5 py-1 shadow-[0_12px_50px_rgba(0,0,0,0.22)] sm:px-10">
-            <OrnamentHeader className="py-0" />
-          </div>
+          <img
+            src={headerOrnamentBand}
+            alt=""
+            aria-hidden="true"
+            className="mt-7 block h-auto w-full object-contain"
+          />
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
             {s.lead}
           </p>
