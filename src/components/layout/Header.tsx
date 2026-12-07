@@ -9,10 +9,11 @@ import type { StageId } from "../../types";
 type HeaderProps = {
   onNavigate: (stage: StageId) => void;
   onStart: () => void;
+  onAccountAction: (mode: "signin" | "register") => void;
   activeStage?: StageId | null;
 };
 
-export function Header({ onNavigate, onStart, activeStage }: HeaderProps) {
+export function Header({ onNavigate, onStart, onAccountAction, activeStage }: HeaderProps) {
   const { t, lang, setLang } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -97,6 +98,20 @@ export function Header({ onNavigate, onStart, activeStage }: HeaderProps) {
           </div>
 
           <Button
+            variant="outline"
+            onClick={() => onAccountAction("signin")}
+            className="hidden h-10 rounded-lg border-burgundy-200 px-3 text-sm font-semibold text-burgundy-600 hover:bg-burgundy-50 sm:inline-flex"
+          >
+            {t.nav.signIn}
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => onAccountAction("register")}
+            className="hidden h-10 rounded-lg border-burgundy-200 px-3 text-sm font-semibold text-burgundy-600 hover:bg-burgundy-50 sm:inline-flex"
+          >
+            {t.nav.register}
+          </Button>
+          <Button
             onClick={onStart}
             className="hidden h-10 rounded-lg bg-burgundy-500 px-4 text-sm font-semibold text-white hover:bg-burgundy-600 sm:inline-flex"
           >
@@ -138,6 +153,14 @@ export function Header({ onNavigate, onStart, activeStage }: HeaderProps) {
                 {item.label}
               </button>
             ))}
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <Button variant="outline" onClick={() => { onAccountAction("signin"); setMenuOpen(false); }} className="h-11 rounded-lg border-burgundy-200 text-sm font-semibold text-burgundy-600">
+                {t.nav.signIn}
+              </Button>
+              <Button variant="outline" onClick={() => { onAccountAction("register"); setMenuOpen(false); }} className="h-11 rounded-lg border-burgundy-200 text-sm font-semibold text-burgundy-600">
+                {t.nav.register}
+              </Button>
+            </div>
             <Button
               onClick={() => {
                 onStart();
