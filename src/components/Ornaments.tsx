@@ -90,7 +90,7 @@ export function CorCprLogo({ className = "" }: OrnamentProps) {
 }
 
 export function CorCprWordmark({ className = "" }: OrnamentProps) {
-  return <img src={brandWordmark} alt="CorCPR" className={`object-cover object-center ${className}`} />;
+  return <img src={brandWordmark} alt="corCPR" className={`object-cover object-center ${className}`} />;
 }
 
 export function OrnamentRow({ className = "" }: OrnamentProps) {

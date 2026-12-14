@@ -1,4 +1,4 @@
-// Reusable SVG illustrations for CorCPR — no external image dependencies.
+// Reusable SVG illustrations for corCPR — no external image dependencies.
 
 export function CprHeroIllustration({ className = "" }: { className?: string }) {
   return (
