@@ -7,7 +7,7 @@ type Dictionary = typeof translations.en;
 const translations = {
   en: {
     nav: {
-      brand: "CorCPR",
+      brand: "corCPR",
       tagline: "Adult CPR · Learn with confidence",
       home: "Home",
       learn: "Learn",
@@ -323,8 +323,8 @@ const translations = {
       privacy: "Privacy",
       terms: "Terms",
       disclaimer: "Disclaimer",
-      rights: "CorCPR. Educational use only.",
-      disclaimerFull: "CorCPR is a training tool and does not replace professional medical care or certified CPR instruction.",
+      rights: "corCPR. Educational use only.",
+      disclaimerFull: "corCPR is a training tool and does not replace professional medical care or certified CPR instruction.",
       madeWith: "Built with care for confident bystanders.",
     },
     common: {
@@ -339,7 +339,7 @@ const translations = {
 
   ru: {
     nav: {
-      brand: "CorCPR",
+      brand: "corCPR",
       tagline: "СЛР для взрослых · Учитесь уверенно",
       home: "Главная",
       learn: "Обучение",
@@ -640,8 +640,8 @@ const translations = {
       privacy: "Конфиденциальность",
       terms: "Условия",
       disclaimer: "Дисклеймер",
-      rights: "CorCPR. Только для образовательных целей.",
-      disclaimerFull: "CorCPR — учебный инструмент и не заменяет профессиональную медицинскую помощь или сертифицированный курс СЛР.",
+      rights: "corCPR. Только для образовательных целей.",
+      disclaimerFull: "corCPR — учебный инструмент и не заменяет профессиональную медицинскую помощь или сертифицированный курс СЛР.",
       madeWith: "Создано с заботой о уверенных свидетелях.",
     },
     common: {
@@ -656,7 +656,7 @@ const translations = {
 
   kk: {
     nav: {
-      brand: "CorCPR",
+      brand: "corCPR",
       tagline: "Ересектерге арналған ЖЖӨ · Сенімділікпен үйреніңіз",
       home: "Басты бет",
       learn: "Оқу",
@@ -957,8 +957,8 @@ const translations = {
       privacy: "Құпиялылық",
       terms: "Шарттар",
       disclaimer: "Дисклеймер",
-      rights: "CorCPR. Тек білім беру мақсатында.",
-      disclaimerFull: "CorCPR — оқыту құралы, кәсіби медициналық көмекті немесе сертификатталған ЖЖӨ курсын алмастырмайды.",
+      rights: "corCPR. Тек білім беру мақсатында.",
+      disclaimerFull: "corCPR — оқыту құралы, кәсіби медициналық көмекті немесе сертификатталған ЖЖӨ курсын алмастырмайды.",
       madeWith: "Сенімді куәгерлер үшін мұқият жасалған.",
     },
     common: {

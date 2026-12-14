@@ -36,7 +36,7 @@ export function Header({ onNavigate, onStart, onAccountAction, activeStage }: He
           aria-label={t.nav.brand}
         >
           <CorCprLogo className="h-10 w-10 rounded-xl" />
-          <span className="font-display text-xl font-extrabold tracking-tight text-burgundy-500 sm:text-2xl">CorCPR</span>
+          <span className="font-display text-xl font-extrabold tracking-tight text-burgundy-500 sm:text-2xl">corCPR</span>
         </button>
 
         {/* Desktop nav */}
